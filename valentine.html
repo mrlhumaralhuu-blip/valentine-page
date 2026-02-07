@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  background: linear-gradient(rgba(255,182,193,0.5), rgba(255,105,180,0.5)),
+              url('https://images.unsplash.com/photo-1549887531-5401fcecf7f8?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+  background-size: cover;
+  animation: bgAnimation 10s ease-in-out infinite;
+}
+
+@keyframes bgAnimation {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.1); }
+  100% { filter: brightness(1); }
+}
+
+h1 {
+  margin-bottom: 30px;
+  z-index: 1;
+  text-shadow: 2px 2px 5px #ffb6c1;
+  font-size: 2.5em;
+  text-align: center;
+}
+
+.big-emoji {
+  font-size: 3em;
+  margin-left: 10px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  z-index: 1;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px rgba(255,0,128,0.6);
+}
+
+.yes {
+  background: linear-gradient(to right, #2ecc71, #27ae60);
+  color: white;
+  position: static;
+}
+
+.no {
+  background: linear-gradient(to right, #e74c3c, #c0392b);
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Heart animation */
+.heart {
+  position: fixed;
+  top: -30px;
+  font-size: 24px;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1 id="valText">
+  Will you be my Valentine? <span class="big-emoji">💖💘💝</span>
+</h1>
+
+<div class="buttons">
+  <button class="yes" onclick="yesClick()">Yes 💚</button>
+  <button class="no" id="noBtn">No 💔</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const valText = document.getElementById('valText');
+
+/* No товч зугтах */
+function teleport() {
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseenter", teleport);
+noBtn.addEventListener("touchstart", teleport);
+
+/* Yes товч: heart rain + alert */
+function yesClick() {
+  heartRain();
+  setTimeout(() => {
+    alert("Би тийм ээ! 💖");
+  }, 600);
+}
+
+/* Heart Rain */
+function heartRain() {
+  const hearts = ["❤️","💖","💘","💝"];
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+    heart.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove());
+  }
+}
+
+/* Confetti animation текст дээр */
+function addConfetti() {
+  const confetti = ["🎉","✨","💛","💚","💙"];
+  const span = document.createElement('span');
+  span.textContent = confetti[Math.floor(Math.random()*confetti.length)];
+  span.style.position = 'absolute';
+  span.style.left = valText.offsetLeft + Math.random() * valText.offsetWidth + 'px';
+  span.style.top = valText.offsetTop + Math.random() * valText.offsetHeight + 'px';
+  span.style.fontSize = (20 + Math.random() * 20) + 'px';
+  span.style.opacity = 1;
+  span.style.transition = 'all 1s linear';
+  document.body.appendChild(span);
+
+  setTimeout(() => {
+    span.style.top = parseFloat(span.style.top) + 50 + 'px';
+    span.style.opacity = 0;
+  }, 50);
+
+  setTimeout(() => span.remove(), 1050);
+}
+
+setInterval(addConfetti, 500);
+</script>
+
+</body>
+</html>
